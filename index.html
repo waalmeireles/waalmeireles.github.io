@@ -516,6 +516,11 @@ document.getElementById('lista-copia').innerHTML = itens.replace(/alt="[^"]*"/g,
    ativos e dentro da validade. Se não tiver nenhum, a seção fica escondida.
    A chave abaixo é a pública: quem protege os dados são as trancas do banco. */
 (function cupons() {
+  /* CUPONS ESCRITOS NO SITE: aparecem sempre, junto com os do painel.
+     Para tirar um, apague a linha dele (ou cadastre no painel e me peça para tirar daqui). */
+  const CUPONS_DO_SITE = [
+    { marca: 'Deliriyou', desconto: '10% OFF', codigo: 'WAL', link: 'https://deliriyou.com.br/?influ=wal' }
+  ];
   const URL_BANCO = 'https://vjfrzlazvsjnbhbugtwu.supabase.co';
   const CHAVE_PUBLICA = 'sb_publishable_v3B4z1n1D1Ig8dUJLAePMA_b6OjL3GQ';
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -529,8 +534,18 @@ document.getElementById('lista-copia').innerHTML = itens.replace(/alt="[^"]*"/g,
 
   fetch(`${URL_BANCO}/rest/v1/cupons?select=marca,desconto,descricao,codigo,link,validade&order=ordem.asc,criado_em.asc`, { headers: { apikey: CHAVE_PUBLICA } })
     .then((r) => (r.ok ? r.json() : []))
-    .then((lista) => {
-      if (!Array.isArray(lista) || !lista.length) return;
+    .then((doBanco) => mostra(Array.isArray(doBanco) ? doBanco : []))
+    .catch(() => mostra([]));
+
+  let jaMostrou = false;
+  function mostra(doBanco) {
+    if (jaMostrou) return;
+    jaMostrou = true;
+    /* cupons escritos aqui no site + os cadastrados no painel (sem repetir) */
+    const chave = (c) => `${String(c.marca || "").toLowerCase()}|${String(c.codigo || "").toUpperCase()}`;
+    const doSite = CUPONS_DO_SITE.filter((c) => !doBanco.some((b) => chave(b) === chave(c)));
+    const lista = [...doSite, ...doBanco];
+    if (!lista.length) return;
       document.getElementById('cupons-lista').innerHTML = lista.map((c) => {
         const link = linkSeguro(c.link);
         return `<li class="cupom">
@@ -559,8 +574,7 @@ document.getElementById('lista-copia').innerHTML = itens.replace(/alt="[^"]*"/g,
         acao.textContent = ok ? 'copiado! ✓' : 'segure p/ copiar';
         setTimeout(() => { botao.classList.remove('copiado'); acao.textContent = 'copiar'; }, 2200);
       });
-    })
-    .catch(() => {});
+  }
 })();
 </script>
 </body>
