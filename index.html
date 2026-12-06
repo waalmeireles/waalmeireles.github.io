@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Walquíria Meireles | UGC Creator & Artista</title>
+<meta name="description" content="UGC Creator e artista em Brasília. Vídeos UGC, edição e UGC Canvas para marcas; teatro, circo e performance. Todos os meus portfólios e contatos num lugar só.">
+<meta name="theme-color" content="#6F4E37">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Walquíria Meireles | UGC Creator & Artista">
+<meta property="og:description" content="Vídeos UGC para marcas e arte em cena. Portfólios e contatos num lugar só.">
+<meta property="og:image" content="img/wal-capa.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#6F4E37;
+  --verde-escuro:#4A3324;
+  --rosa:#D2691E;
+  --rosa-claro:#F6D9C4;
+  --creme:#f6f0de;
+  --creme-claro:#fbf7ea;
+  --dourado:#c9a24a;
+  --tinta:#2B1E16;
+  --tinta-suave:#5A4A3F;
+  --sombra:0 18px 40px -22px rgba(74,51,36,.5);
+  --serifa:"Fraunces", Georgia, "Times New Roman", serif;
+  --texto:"Poppins", "Helvetica Neue", Arial, sans-serif;
+  --manuscrita:"Yellowtail", "Brush Script MT", cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;font-family:var(--texto);color:var(--tinta);line-height:1.5;
+  background:
+    radial-gradient(rgba(111,78,55,.09) 1px,transparent 1.3px) 0 0/22px 22px,
+    var(--creme);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* toldo listrado, igual ao portfólio */
+.toldo{height:26px;background:repeating-linear-gradient(90deg,var(--verde) 0 40px,var(--rosa) 40px 80px);position:relative;z-index:2}
+.toldo::after{
+  content:"";position:absolute;left:0;right:0;top:100%;height:20px;
+  background:
+    radial-gradient(circle at 20px 0,var(--verde) 19.5px,transparent 20.5px) 0 0/80px 20px repeat-x,
+    radial-gradient(circle at 60px 0,var(--rosa) 19.5px,transparent 20.5px) 0 0/80px 20px repeat-x;
+}
+
+.pagina{width:min(100% - 36px,480px);margin:0 auto;padding:44px 0 28px}
+
+/* ---------- capa ---------- */
+.capa{text-align:center}
+.foto{position:relative;width:min(56vw,212px);margin:0 auto}
+.arco{padding:8px;border:1.5px solid var(--rosa);border-radius:999px 999px 22px 22px;background:var(--creme-claro);box-shadow:var(--sombra)}
+.arco img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:999px 999px 14px 14px}
+.selo{
+  position:absolute;width:86px;height:86px;left:-34px;bottom:12px;border-radius:50%;
+  background:var(--verde);box-shadow:0 0 0 4px var(--creme),0 0 0 5.5px var(--rosa);
+}
+.selo svg{width:100%;height:100%}
+.selo .gira{transform-origin:50% 50%}
+.estrela{position:absolute;color:var(--dourado);line-height:1}
+.estrela.e1{right:-22px;top:22%;font-size:1.6rem}
+.estrela.e2{right:-6px;top:8%;font-size:.9rem}
+
+.script{font-family:var(--manuscrita);color:var(--verde);font-size:1.75rem;line-height:1;display:block}
+.capa .script{margin-top:22px}
+h1{
+  font-family:var(--serifa);font-weight:600;color:var(--verde);margin:.12em 0 0;
+  font-size:clamp(2.5rem,11vw,3.3rem);line-height:.95;letter-spacing:-.02em;font-variation-settings:"opsz" 144;
+}
+h1 em{font-style:italic;font-weight:500;color:var(--tinta)}
+.frase{margin:14px auto 0;max-width:30ch;color:var(--tinta-suave);font-size:1rem}
+.frase strong{color:var(--verde);font-weight:600}
+
+/* redes */
+.redes{display:flex;justify-content:center;gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.redes a{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
+  background:var(--creme-claro);color:var(--verde);box-shadow:0 0 0 1.5px var(--rosa),0 8px 18px -10px rgba(74,51,36,.6);
+  transition:transform .25s ease,background .25s ease,color .25s ease;
+}
+.redes a:hover,.redes a:focus-visible{transform:translateY(-3px);background:var(--verde);color:var(--creme)}
+.redes svg{width:21px;height:21px}
+
+.prova{
+  display:inline-flex;align-items:center;gap:.5em;margin-top:22px;padding:.5em 1.1em;border-radius:999px;
+  background:var(--rosa-claro);border:1.5px solid var(--rosa);font-size:.86rem;color:var(--tinta);
+}
+.prova b{color:var(--rosa);font-weight:700}
+.prova .estrelinha{color:var(--rosa)}
+
+/* divisor com estrela */
+.divisor{display:flex;align-items:center;gap:14px;margin:36px 0 20px;color:var(--dourado)}
+.divisor::before,.divisor::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--dourado),transparent)}
+.divisor .script{font-size:1.6rem;color:var(--verde);white-space:nowrap}
+
+/* ---------- cartões dos portfólios ---------- */
+.bloco + .bloco{margin-top:34px}
+.etiqueta{
+  display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--creme);background:var(--verde);padding:.35em .9em;border-radius:999px;margin:0 0 10px 4px;
+}
+.bloco.arte .etiqueta{background:var(--rosa)}
+.cartao{
+  position:relative;display:grid;grid-template-columns:40% 1fr;gap:16px;align-items:stretch;
+  padding:12px;border-radius:24px;text-decoration:none;background:var(--creme-claro);
+  border:1.5px solid var(--rosa);box-shadow:var(--sombra);
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.cartao:hover,.cartao:focus-visible{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 26px 44px -22px rgba(74,51,36,.6)}
+.cartao .mini{border-radius:999px 999px 14px 14px;overflow:hidden;background:var(--rosa-claro);min-height:200px;position:relative}
+.cartao .mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .5s ease}
+.cartao > div:last-child{align-self:center;padding:4px 2px}
+.cartao:hover .mini img{transform:scale(1.05)}
+.cartao h2{font-family:var(--serifa);font-weight:600;color:var(--verde);font-size:1.5rem;line-height:1.05;margin:0}
+.cartao h2 em{font-weight:500;color:var(--rosa)}
+.cartao p{margin:.45em 0 0;font-size:.88rem;line-height:1.45;color:var(--tinta-suave)}
+.cartao .dado{display:block;margin-top:.7em;font-size:.78rem;font-weight:600;color:var(--rosa);letter-spacing:.02em}
+.cartao .ver{
+  display:inline-flex;align-items:center;gap:.4em;margin-top:.8em;font-weight:600;font-size:.9rem;color:var(--verde);
+  border-bottom:1.5px solid var(--rosa);padding-bottom:1px;
+}
+.cartao .ver span{transition:transform .25s ease}
+.cartao:hover .ver span{transform:translateX(4px)}
+.bloco.arte .cartao{grid-template-columns:1fr 40%}
+.bloco.arte .cartao .mini{order:2}
+.bloco.arte .cartao:hover{transform:translateY(-4px) rotate(.4deg)}
+
+/* serviços: 2 + 2 + 2 */
+.servicos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.servicos li{
+  display:flex;align-items:center;gap:.45em;font-size:.82rem;padding:.55em .8em;border-radius:12px;
+  background:rgba(251,247,234,.8);border:1px dashed rgba(111,78,55,.45);color:var(--tinta);
+}
+.servicos li::before{content:"✦";color:var(--dourado);font-size:.7rem}
+
+/* botões */
+.botao{
+  display:flex;align-items:center;justify-content:center;gap:.6em;width:100%;margin-top:14px;
+  padding:.95em 1.2em;border-radius:999px;font-weight:600;font-size:.98rem;text-decoration:none;text-align:center;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.botao svg{width:20px;height:20px;flex:none}
+.botao.cheio{background:var(--verde);color:var(--creme);box-shadow:0 0 0 3px var(--creme),0 0 0 4.5px var(--rosa),0 14px 26px -14px rgba(74,51,36,.8)}
+.botao.cheio:hover,.botao.cheio:focus-visible{background:var(--verde-escuro);transform:translateY(-2px)}
+.botao.linha{background:transparent;color:var(--verde);border:1.5px solid var(--verde)}
+.botao.linha:hover,.botao.linha:focus-visible{background:var(--verde);color:var(--creme);transform:translateY(-2px)}
+
+/* faixa de marcas */
+.marcas{margin:40px 0 0;text-align:center}
+.marcas .script{font-size:1.5rem;margin-bottom:12px}
+.faixa{
+  overflow:hidden;background:var(--verde);border-block:3px double var(--rosa);padding:10px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.trilho{display:flex;width:max-content}
+.lista{display:flex;align-items:center;gap:12px;margin:0;padding:0 6px;list-style:none}
+.placa{
+  width:96px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:var(--fundo,var(--creme-claro));box-shadow:0 0 0 1.5px var(--rosa);
+}
+.placa img{max-width:74%;max-height:62%;object-fit:contain}
+
+/* contato */
+.contato{margin-top:42px;text-align:center}
+.contato h2{font-family:var(--serifa);font-weight:600;color:var(--verde);font-size:2rem;margin:.1em 0 14px;line-height:1}
+.contato h2 em{color:var(--rosa);font-weight:500}
+.canais{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none;text-align:left}
+.canais li{min-width:0}
+.canais a{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;text-decoration:none;
+  background:var(--creme-claro);border:1.5px solid rgba(210,105,30,.55);transition:transform .25s ease,border-color .25s ease;
+  min-width:0;
+}
+.canais a:hover,.canais a:focus-visible{transform:translateY(-2px);border-color:var(--rosa)}
+.canais .ic{width:34px;height:34px;border-radius:50%;background:var(--verde);color:var(--creme);display:grid;place-items:center;flex:none}
+.canais .ic svg{width:17px;height:17px}
+.canais small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--rosa);font-weight:600;line-height:1.2}
+.canais span.v{display:block;font-size:.8rem;font-weight:500;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+footer{text-align:center;margin-top:34px;color:var(--tinta-suave);font-size:.78rem}
+footer .script{font-size:1.35rem;margin-bottom:4px}
+
+a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
+
+/* entrada suave */
+@media (prefers-reduced-motion:no-preference){
+  .surge{opacity:0;transform:translateY(14px);animation:surgir .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+  @keyframes surgir{to{opacity:1;transform:none}}
+  .selo .gira{animation:girar 22s linear infinite}
+  @keyframes girar{to{transform:rotate(360deg)}}
+  .estrela.e1{animation:piscar 3.2s ease-in-out infinite}
+  .estrela.e2{animation:piscar 3.2s ease-in-out 1.4s infinite}
+  @keyframes piscar{50%{opacity:.35;transform:scale(.8)}}
+  .trilho{animation:rolar 38s linear infinite}
+  .faixa:hover .trilho{animation-play-state:paused}
+  @keyframes rolar{to{transform:translateX(-50%)}}
+}
+
+@media (min-width:700px){
+  .pagina{padding-top:60px}
+  .foto{width:230px}
+}
+@media (max-width:360px){
+  .canais{grid-template-columns:1fr}
+  .cartao h2{font-size:1.3rem}
+  .servicos li{font-size:.76rem}
+}
+</style>
+</head>
+<body>
+<div class="toldo" aria-hidden="true"></div>
+
+<main class="pagina">
+
+  <!-- CAPA -->
+  <header class="capa">
+    <div class="foto surge">
+      <div class="arco">
+        <img src="img/wal-capa.jpg" alt="Walquíria Meireles em retrato de estúdio, de camisa preta, sorrindo de leve" width="640" height="961" fetchpriority="high">
+      </div>
+      <div class="selo" aria-hidden="true">
+        <svg viewBox="0 0 140 140">
+          <defs><path id="circulo" d="M70,70 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+          <g class="gira">
+            <text fill="#f6f0de" font-size="9.5" letter-spacing="1.5" font-family="Poppins, sans-serif" font-weight="600">
+              <textPath href="#circulo" textLength="312" lengthAdjust="spacing">UGC CREATOR ✦ ARTISTA ✦ BRASÍLIA ✦</textPath>
+            </text>
+          </g>
+          <text x="70" y="84" text-anchor="middle" fill="#D2691E" font-size="40" font-family="Yellowtail, cursive">W</text>
+        </svg>
+      </div>
+      <span class="estrela e1" aria-hidden="true">✦</span>
+      <span class="estrela e2" aria-hidden="true">✦</span>
+    </div>
+
+    <span class="script surge" style="--d:.12s">UGC Creator &amp; Artista</span>
+    <h1 class="surge" style="--d:.18s">Walquíria <em>Meireles</em></h1>
+    <p class="frase surge" style="--d:.26s">Onde o caos vira arte e a vida, <strong>conteúdo</strong>. Crio com a verdade da imperfeição.</p>
+
+    <ul class="redes surge" style="--d:.34s">
+      <li><a href="https://www.instagram.com/euwalmeireles/" target="_blank" rel="noopener" aria-label="Instagram @euwalmeireles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a href="https://www.tiktok.com/@euwalmeireles" target="_blank" rel="noopener" aria-label="TikTok @euwalmeireles">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.4.1-2.7-.3-4-1.1v6.2c0 3.6-2.6 6.1-6 6.1-3.3 0-5.9-2.6-5.9-5.8 0-3.6 3.1-6.3 6.8-5.7v3.3c-.4-.1-.7-.2-1.1-.2-1.4 0-2.5 1.1-2.5 2.6 0 1.4 1.1 2.5 2.5 2.5 1.6 0 2.6-1.1 2.6-2.9V3h3.6z"/></svg></a></li>
+      <li><a href="https://wa.me/5561991212653" target="_blank" rel="noopener" aria-label="WhatsApp (61) 99121-2653">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 21.8l5.1-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></a></li>
+      <li><a href="mailto:waalmeireles@gmail.com" aria-label="E-mail waalmeireles@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></li>
+    </ul>
+
+    <div class="prova surge" style="--d:.42s"><span class="estrelinha" aria-hidden="true">✦</span><span><b>+3 milhões</b> de views em 30 dias</span></div>
+  </header>
+
+  <div class="divisor surge" style="--d:.5s" aria-hidden="true"><span class="script">escolha seu caminho</span></div>
+
+  <!-- PARA MARCAS -->
+  <section class="bloco ugc surge" style="--d:.56s" aria-labelledby="t-ugc">
+    <span class="etiqueta">Para marcas</span>
+    <a class="cartao" href="https://waalmeireles.github.io/ugc/" target="_blank" rel="noopener">
+      <div class="mini"><img src="img/card-ugc.jpg" alt="" width="420" height="525" loading="lazy"></div>
+      <div>
+        <h2 id="t-ugc">Portfólio <em>UGC</em></h2>
+        <p>Vídeos naturais que fazem sua marca ser lembrada, do roteiro à edição.</p>
+        <span class="dado">+100 vídeos · +60 marcas</span>
+        <span class="ver">Ver trabalhos <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <ul class="servicos" aria-label="Serviços para marcas">
+      <li>Vídeo UGC</li>
+      <li>Corte para anúncio</li>
+      <li>UGC Canvas</li>
+      <li>Unboxing</li>
+      <li>Publi no meu perfil</li>
+      <li>Pacote mensal</li>
+    </ul>
+    <a class="botao cheio" href="https://wa.me/5561991212653?text=Oi%2C%20Wal!%20Vim%20pelo%20seu%20Instagram%20e%20quero%20um%20or%C3%A7amento%20de%20UGC%20para%20a%20minha%20marca." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 21.8l5.1-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg>
+      Pedir orçamento de UGC
+    </a>
+  </section>
+
+  <!-- PARA A CENA -->
+  <section class="bloco arte surge" style="--d:.64s" aria-labelledby="t-arte">
+    <span class="etiqueta">Para a cena</span>
+    <a class="cartao" href="https://waalmeireles.github.io/artistico/" target="_blank" rel="noopener">
+      <div class="mini"><img src="img/card-artistico.jpg" alt="" width="420" height="631" loading="lazy"></div>
+      <div>
+        <h2 id="t-arte">Portfólio <em>Artístico</em></h2>
+        <p>Teatro, circo &amp; performance. Raízes maranhenses, vivência brasiliense.</p>
+        <span class="dado">Em cena desde 2014</span>
+        <span class="ver">Ver trabalhos <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a class="botao linha" href="https://wa.me/5561991212653?text=Oi%2C%20Wal!%20Vim%20pelo%20seu%20Instagram%20e%20quero%20conversar%20sobre%20um%20trabalho%20art%C3%ADstico%20(teatro%2C%20circo%20ou%20performance)." target="_blank" rel="noopener">
+      Convidar para um evento ou espetáculo
+    </a>
+  </section>
+
+  <!-- MARCAS -->
+  <section class="marcas surge" style="--d:.72s" aria-label="Marcas com quem já criei">
+    <span class="script">já criei para</span>
+    <div class="faixa">
+      <div class="trilho">
+        <ul class="lista" id="lista"></ul>
+        <ul class="lista" id="lista-copia" aria-hidden="true"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato surge" style="--d:.8s" aria-labelledby="t-contato">
+    <span class="script">vamos conversar?</span>
+    <h2 id="t-contato">Bora criar <em>juntos</em>?</h2>
+    <ul class="canais">
+      <li><a href="https://wa.me/5561991212653" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 21.8l5.1-1.3A9.8 9.8 0 1 0 12 2.2zm4.4 11.8c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg></span>
+        <span style="min-width:0"><small>WhatsApp</small><span class="v">(61) 99121-2653</span></span></a></li>
+      <li><a href="mailto:waalmeireles@gmail.com">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span style="min-width:0"><small>E-mail</small><span class="v">Me mande um e-mail</span></span></a></li>
+      <li><a href="https://www.instagram.com/euwalmeireles/" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg></span>
+        <span style="min-width:0"><small>Instagram</small><span class="v">@euwalmeireles</span></span></a></li>
+      <li><a href="https://www.tiktok.com/@euwalmeireles" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.3 1.7 3.9 4 4.1v3.1c-1.4.1-2.7-.3-4-1.1v6.2c0 3.6-2.6 6.1-6 6.1-3.3 0-5.9-2.6-5.9-5.8 0-3.6 3.1-6.3 6.8-5.7v3.3c-.4-.1-.7-.2-1.1-.2-1.4 0-2.5 1.1-2.5 2.6 0 1.4 1.1 2.5 2.5 2.5 1.6 0 2.6-1.1 2.6-2.9V3h3.6z"/></svg></span>
+        <span style="min-width:0"><small>TikTok</small><span class="v">@euwalmeireles</span></span></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span class="script">feito com carinho em Brasília ✦</span>
+    © 2026 Walquíria Meireles
+  </footer>
+</main>
+
+<script>
+// Logos da faixa: mesmas do portfólio UGC. "fundo" = cor da plaquinha quando a logo é clara.
+const MARCAS = [
+  { nome: 'Deliriyou',             logo: 'logos/deliriyou.svg',            fundo: '#2B1E16' },
+  { nome: 'Magalu',                logo: 'logos/magalu.svg' },
+  { nome: 'TIM',                   logo: 'logos/tim.svg' },
+  { nome: 'Eudora Siàge',          logo: 'logos/eudora.png',               fundo: '#613B54' },
+  { nome: 'Pantene',               logo: 'logos/pantene.svg' },
+  { nome: "L'Oréal Professionnel", logo: 'logos/loreal-professionnel.png', fundo: '#000000' },
+  { nome: 'Dove',                  logo: 'logos/dove.svg' },
+  { nome: 'Garnier',               logo: 'logos/garnier.svg' },
+  { nome: 'Coala',                 logo: 'logos/coala.png' },
+  { nome: 'Ruby Rose',             logo: 'logos/ruby-rose.png' },
+  { nome: 'Petlove',               logo: 'logos/petlove.png' },
+  { nome: 'Pipicat',               logo: 'logos/pipicat.png',              fundo: '#174FA5' },
+  { nome: 'Casas Bahia',           logo: 'logos/casas-bahia.svg' },
+  { nome: 'Avon',                  logo: 'logos/avon.svg' },
+  { nome: 'Oral-B',                logo: 'logos/oral-b.svg' },
+  { nome: 'Elseve',                logo: 'logos/elseve.png' }
+];
+const itens = MARCAS.map(m =>
+  `<li class="placa"${m.fundo ? ` style="--fundo:${m.fundo}"` : ''}><img src="${m.logo}" alt="${m.nome.replace(/"/g,'&quot;')}" loading="lazy"></li>`
+).join('');
+document.getElementById('lista').innerHTML = itens;
+document.getElementById('lista-copia').innerHTML = itens.replace(/alt="[^"]*"/g, 'alt=""');
+</script>
+</body>
+</html>
