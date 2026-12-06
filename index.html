@@ -166,7 +166,7 @@ h1 em{font-style:italic;font-weight:500;color:var(--tinta)}
   width:96px;height:36px;border-radius:9px;display:grid;place-items:center;flex:none;
   background:var(--fundo,var(--creme-claro));box-shadow:0 0 0 1.5px var(--rosa);
 }
-.placa img{max-width:74%;max-height:62%;object-fit:contain}
+.placa img{display:block;height:22px;width:auto;max-width:84%;object-fit:contain}
 
 /* contato */
 .contato{margin-top:42px;text-align:center}
@@ -204,9 +204,89 @@ a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
   @keyframes rolar{to{transform:translateX(-50%)}}
 }
 
-@media (min-width:700px){
-  .pagina{padding-top:60px}
-  .foto{width:230px}
+.so-pc{display:none}
+
+/* celular: contatos mais compactos para caber o @ inteiro */
+@media (max-width:699px){
+  .canais a{gap:8px;padding:9px 10px}
+  .canais .ic{width:30px;height:30px}
+  .canais .ic svg{width:15px;height:15px}
+  .canais span.v{font-size:.76rem}
+}
+
+/* tablet: coluna um pouco mais larga */
+@media (min-width:700px) and (max-width:979px){
+  .pagina{width:min(100% - 64px,600px);padding-top:60px}
+  .foto{width:240px}
+}
+
+/* ---------- computador ---------- */
+@media (min-width:980px){
+  span.so-pc{display:inline}
+  .servicos.so-pc{display:grid}
+  .so-cel{display:none}
+  .toldo{height:34px}
+
+  .pagina{width:min(100% - 96px,1120px);padding:64px 0 40px}
+
+  /* capa em duas colunas: texto à esquerda, foto à direita */
+  .capa{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:center;text-align:left}
+  .capa-texto{order:1}
+  .foto{order:2;width:min(100%,370px);justify-self:center}
+  .arco{padding:12px;border-radius:999px 999px 26px 26px}
+  .arco img{border-radius:999px 999px 16px 16px}
+  .selo{width:126px;height:126px;left:-44px;bottom:36px;box-shadow:0 0 0 5px var(--creme),0 0 0 6.5px var(--rosa)}
+  .estrela.e1{right:-30px;font-size:2rem}
+  .capa .script{margin-top:0;font-size:2.4rem}
+  h1{font-size:clamp(4.6rem,7.4vw,6.6rem);line-height:.9;margin-top:.1em}
+  h1 em{display:block}
+  .frase{margin:22px 0 0;max-width:34ch;font-size:1.15rem}
+  .redes{justify-content:flex-start;gap:14px;margin-top:28px}
+  .redes a{width:52px;height:52px}
+  .redes svg{width:23px;height:23px}
+  .prova{margin-top:26px;font-size:.95rem}
+
+  .divisor{margin:84px 0 34px}
+  .divisor .script{font-size:2.2rem}
+
+  /* os dois caminhos lado a lado, com a mesma altura */
+  .caminhos{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
+  .bloco{display:flex;flex-direction:column}
+  .bloco + .bloco{margin-top:0}
+  .etiqueta{align-self:flex-start;font-size:.78rem}
+  .cartao{grid-template-columns:42% 1fr;gap:22px;padding:14px;border-radius:28px}
+  .bloco.arte .cartao{grid-template-columns:1fr 42%}
+  .cartao .mini{min-height:290px}
+  .cartao > div:last-child{padding:8px 6px 8px 0}
+  .bloco.arte .cartao > div:last-child{padding:8px 0 8px 10px}
+  .cartao h2{font-size:2rem}
+  .cartao p{font-size:.96rem}
+  .cartao .dado{font-size:.85rem}
+  .servicos{margin:18px 0 20px;gap:10px}
+  .servicos li{font-size:.88rem;padding:.65em .9em}
+  .bloco .botao{margin-top:auto;font-size:1.02rem;padding:1.05em 1.2em}
+
+  /* faixa de marcas de ponta a ponta da tela */
+  .marcas{margin-top:88px}
+  .marcas .script{font-size:2rem;margin-bottom:16px}
+  .faixa{margin-inline:calc(50% - 50vw);padding:14px 0;-webkit-mask-image:none;mask-image:none}
+  .lista{gap:18px;padding:0 9px}
+  .placa{width:124px;height:44px;border-radius:11px}
+  .placa img{height:28px}
+
+  /* contato: os quatro canais numa linha só */
+  .contato{margin-top:80px}
+  .contato .script{font-size:2rem}
+  .contato h2{font-size:3rem;margin-bottom:26px}
+  .canais{grid-template-columns:1fr 1.3fr 1fr 1fr;gap:16px}
+  .canais a{padding:16px 18px;gap:14px;border-radius:20px}
+  .canais .ic{width:42px;height:42px}
+  .canais .ic svg{width:20px;height:20px}
+  .canais small{font-size:.72rem}
+  .canais span.v{font-size:.9rem}
+
+  footer{margin-top:64px;font-size:.85rem}
+  footer .script{font-size:1.6rem}
 }
 @media (max-width:360px){
   .canais{grid-template-columns:1fr}
@@ -241,6 +321,7 @@ a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
       <span class="estrela e2" aria-hidden="true">✦</span>
     </div>
 
+    <div class="capa-texto">
     <span class="script surge" style="--d:.12s">UGC Creator &amp; Artista</span>
     <h1 class="surge" style="--d:.18s">Walquíria <em>Meireles</em></h1>
     <p class="frase surge" style="--d:.26s">Onde o caos vira arte e a vida, <strong>conteúdo</strong>. Crio com a verdade da imperfeição.</p>
@@ -257,10 +338,12 @@ a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
     </ul>
 
     <div class="prova surge" style="--d:.42s"><span class="estrelinha" aria-hidden="true">✦</span><span><b>+3 milhões</b> de views em 30 dias</span></div>
+    </div>
   </header>
 
   <div class="divisor surge" style="--d:.5s" aria-hidden="true"><span class="script">escolha seu caminho</span></div>
 
+  <div class="caminhos">
   <!-- PARA MARCAS -->
   <section class="bloco ugc surge" style="--d:.56s" aria-labelledby="t-ugc">
     <span class="etiqueta">Para marcas</span>
@@ -299,10 +382,20 @@ a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
         <span class="ver">Ver trabalhos <span aria-hidden="true">→</span></span>
       </div>
     </a>
+    <!-- só no computador: deixa os dois lados com a mesma altura -->
+    <ul class="servicos so-pc" aria-label="Linguagens artísticas">
+      <li>Teatro</li>
+      <li>Circo</li>
+      <li>Performance</li>
+      <li>Atuação</li>
+      <li>Encenação realística</li>
+      <li>Dramaturgia aberta</li>
+    </ul>
     <a class="botao linha" href="https://wa.me/5561991212653?text=Oi%2C%20Wal!%20Vim%20pelo%20seu%20Instagram%20e%20quero%20conversar%20sobre%20um%20trabalho%20art%C3%ADstico%20(teatro%2C%20circo%20ou%20performance)." target="_blank" rel="noopener">
       Convidar para um evento ou espetáculo
     </a>
   </section>
+  </div>
 
   <!-- MARCAS -->
   <section class="marcas surge" style="--d:.72s" aria-label="Marcas com quem já criei">
@@ -325,7 +418,7 @@ a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
         <span style="min-width:0"><small>WhatsApp</small><span class="v">(61) 99121-2653</span></span></a></li>
       <li><a href="mailto:waalmeireles@gmail.com">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
-        <span style="min-width:0"><small>E-mail</small><span class="v">Me mande um e-mail</span></span></a></li>
+        <span style="min-width:0"><small>E-mail</small><span class="v"><span class="so-cel">Enviar e-mail</span><span class="so-pc">waalmeireles@gmail.com</span></span></span></a></li>
       <li><a href="https://www.instagram.com/euwalmeireles/" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg></span>
         <span style="min-width:0"><small>Instagram</small><span class="v">@euwalmeireles</span></span></a></li>
