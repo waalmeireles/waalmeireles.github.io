@@ -283,6 +283,47 @@ a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
   .canais{gap:8px}
   footer{margin-top:26px}
 }
+/* ---------- só no celular (até 699px) ---------- */
+@media (max-width:699px){
+  /* capa: foto e texto lado a lado; as redes e os +3 milhões vêm logo abaixo, na largura toda */
+  .capa{
+    display:grid;grid-template-columns:40% 1fr;column-gap:16px;align-items:center;text-align:left;
+    grid-template-areas:"foto script" "foto nome" "foto frase" "redes redes" "prova prova";
+  }
+  .capa-texto{display:contents}
+  .foto{grid-area:foto;width:100%;margin:0;align-self:center}
+  .arco{padding:6px}
+  .selo{width:58px;height:58px;left:-10px;bottom:6px;box-shadow:0 0 0 3px var(--creme),0 0 0 4.5px var(--rosa)}
+  .estrela.e1{right:-12px;font-size:1.2rem}
+  .capa .script{grid-area:script;margin-top:0;font-size:1.25rem;align-self:end}
+  h1{grid-area:nome;font-size:clamp(1.9rem,9vw,2.35rem);margin-top:.08em}
+  h1 em{display:block}
+  .frase{grid-area:frase;margin:8px 0 0;max-width:none;font-size:.84rem;line-height:1.4;align-self:start}
+  .redes{grid-area:redes;margin-top:18px}
+  .prova{grid-area:prova;justify-self:center;margin-top:12px}
+
+  /* escolha seu caminho: cartões mais baixos e serviços em etiquetinhas */
+  .divisor{margin:24px 0 10px}
+  .divisor .script{font-size:1.35rem}
+  .bloco + .bloco{margin-top:16px}
+  .etiqueta{font-size:.64rem;margin-bottom:6px}
+  .cartao{grid-template-columns:30% 1fr;gap:12px;padding:8px;border-radius:20px}
+  .bloco.arte .cartao{grid-template-columns:1fr 30%}
+  .cartao .mini{min-height:118px}
+  .cartao h2{font-size:1.2rem}
+  .cartao p{font-size:.78rem;line-height:1.35;margin-top:.3em}
+  .cartao .dado{font-size:.72rem;margin-top:.45em}
+  .cartao .ver{font-size:.8rem;margin-top:.45em}
+  .servicos{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .servicos li{font-size:.72rem;padding:.3em .65em;border-radius:999px}
+  .servicos li::before{font-size:.6rem}
+  .botao{margin-top:8px;padding:.7em 1em;font-size:.9rem}
+  .botao svg{width:18px;height:18px}
+
+  /* contato: só "Bora criar juntos?" */
+  .contato > .script{display:none}
+}
+
 /* ---------- computador ---------- */
 @media (min-width:980px){
   span.so-pc{display:inline}
@@ -612,6 +653,6 @@ document.getElementById('lista-copia').innerHTML = itens.replace(/alt="[^"]*"/g,
 })();
 </script>
 <!-- NATAL: decoração temporária, some sozinha depois de 25/12/2026. Para tirar antes, apagar esta linha. -->
-<script src="js/natal.js" data-z="5" data-cabecalho=".toldo" data-rodape="footer" data-fonte="var(--serifa)" data-cores="--verde:#1f5c3d;--verde-escuro:#153f2a;--rosa:#c0392b;--rosa-claro:#f7d6d1" data-logo=".foto .arco" data-gorro="left:-22px;top:-34px;width:clamp(64px,22vw,96px);transform:rotate(-22deg)" data-presentes=".cupons, .contato"></script>
+<script src="js/natal.js" data-z="5" data-cabecalho=".toldo" data-rodape="footer" data-fonte="var(--serifa)" data-cores="--verde:#1f5c3d;--verde-escuro:#153f2a;--rosa:#c0392b;--rosa-claro:#f7d6d1" data-logo=".foto .arco" data-gorro="left:-22px;top:-34px;width:clamp(64px,22vw,96px);transform:rotate(-22deg)" data-presentes=".cupons"></script>
 </body>
 </html>
