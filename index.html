@@ -153,6 +153,40 @@ h1 em{font-style:italic;font-weight:500;color:var(--tinta)}
 .botao.linha{background:transparent;color:var(--verde);border:1.5px solid var(--verde)}
 .botao.linha:hover,.botao.linha:focus-visible{background:var(--verde);color:var(--creme);transform:translateY(-2px)}
 
+/* cupons: cartões em forma de tíquete, 2 por linha no celular */
+.cupons{margin:44px 0 0;text-align:center}
+.cupons h2{font-family:var(--serifa);font-weight:600;color:var(--verde);font-size:2rem;margin:.1em 0 4px;line-height:1}
+.cupons h2 em{color:var(--rosa);font-weight:500}
+.cupons h2 .brilho{color:var(--dourado);font-size:.6em;vertical-align:.35em}
+.cupons-dica{margin:0 0 16px;font-size:.8rem;color:var(--tinta-suave)}
+.cupons-lista{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none;text-align:left}
+.cupom:last-child:nth-child(odd){grid-column:1/-1}
+.cupom{min-width:0}
+.cupom{
+  position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 14px 12px;border-radius:18px;
+  background:var(--creme-claro);border:1.5px solid var(--rosa);box-shadow:0 12px 24px -18px rgba(74,51,36,.6);
+}
+.cupom-marca{margin:0;font-size:.74rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--verde)}
+.cupom-desconto{margin:0;font-family:var(--serifa);font-weight:600;font-size:1.45rem;line-height:1.05;color:var(--rosa)}
+.cupom-texto{margin:2px 0 0;font-size:.78rem;line-height:1.35;color:var(--tinta-suave)}
+.cupom-pe{margin-top:auto;padding-top:10px;border-top:1.5px dashed rgba(210,105,30,.45);display:flex;flex-direction:column;gap:7px}
+.cupom > p:last-of-type{margin-bottom:10px}
+.cupom-codigo{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;cursor:pointer;
+  font:inherit;padding:.45em .7em;border-radius:10px;border:1.5px dashed var(--dourado);background:#fff8ec;color:var(--tinta);
+  transition:background .2s ease,border-color .2s ease;
+}
+.cupom-codigo .valor{font-weight:700;letter-spacing:.08em;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cupom-codigo .acao{font-size:.7rem;font-weight:600;color:var(--rosa);white-space:nowrap}
+.cupom-codigo.copiado{background:var(--rosa-claro);border-style:solid;border-color:var(--rosa)}
+.cupom-ir{
+  display:flex;align-items:center;justify-content:center;gap:.35em;padding:.55em .8em;border-radius:999px;
+  background:var(--verde);color:var(--creme);font-weight:600;font-size:.82rem;text-decoration:none;white-space:nowrap;
+  transition:background .25s ease,transform .25s ease;
+}
+.cupom-ir:hover,.cupom-ir:focus-visible{background:var(--verde-escuro);transform:translateY(-1px)}
+.cupom-validade{font-size:.7rem;color:var(--tinta-suave);text-align:center}
+.cupom-codigo:focus-visible{outline:2.5px solid var(--rosa);outline-offset:2px}
 /* faixa de marcas */
 .marcas{margin:40px 0 0;text-align:center}
 .marcas .script{font-size:1.5rem;margin-bottom:12px}
@@ -266,6 +300,16 @@ a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
   .servicos li{font-size:.88rem;padding:.65em .9em}
   .bloco .botao{margin-top:auto;font-size:1.02rem;padding:1.05em 1.2em}
 
+  /* cupons: 4 por linha */
+  .cupons{margin-top:84px}
+  .cupons .script{font-size:2rem}
+  .cupons h2{font-size:3rem}
+  .cupons-dica{font-size:.9rem;margin-bottom:26px}
+  .cupons-lista{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+  .cupom{flex:0 1 calc(25% - 12px);min-width:0}
+  .cupom:last-child:nth-child(odd){grid-column:auto}
+  .cupom{padding:18px 18px 16px}
+  .cupom-desconto{font-size:1.7rem}
   /* faixa de marcas de ponta a ponta da tela */
   .marcas{margin-top:88px}
   .marcas .script{font-size:2rem;margin-bottom:16px}
@@ -397,6 +441,14 @@ a:focus-visible{outline:2.5px solid var(--rosa);outline-offset:3px}
   </section>
   </div>
 
+  <!-- CUPONS: vêm do painel (aba Cupons). A parte só aparece se tiver cupom no ar. -->
+  <section class="cupons surge" style="--d:.68s" id="cupons" aria-labelledby="t-cupons" hidden>
+    <span class="script">pra você economizar</span>
+    <h2 id="t-cupons">Meus <em>cupons</em> <span class="brilho" aria-hidden="true">✦</span></h2>
+    <p class="cupons-dica">Toque no código para copiar. Alguns links são de afiliada.</p>
+    <ul class="cupons-lista" id="cupons-lista"></ul>
+  </section>
+
   <!-- MARCAS -->
   <section class="marcas surge" style="--d:.72s" aria-label="Marcas com quem já criei">
     <span class="script">já criei para</span>
@@ -459,6 +511,57 @@ const itens = MARCAS.map(m =>
 ).join('');
 document.getElementById('lista').innerHTML = itens;
 document.getElementById('lista-copia').innerHTML = itens.replace(/alt="[^"]*"/g, 'alt=""');
+
+/* CUPONS: lidos do banco (os mesmos do painel). O banco só entrega os cupons
+   ativos e dentro da validade. Se não tiver nenhum, a seção fica escondida.
+   A chave abaixo é a pública: quem protege os dados são as trancas do banco. */
+(function cupons() {
+  const URL_BANCO = 'https://vjfrzlazvsjnbhbugtwu.supabase.co';
+  const CHAVE_PUBLICA = 'sb_publishable_v3B4z1n1D1Ig8dUJLAePMA_b6OjL3GQ';
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const linkSeguro = (l) => /^https?:\/\//i.test(String(l || '').trim()) ? String(l).trim() : '';
+  const dataBR = (iso) => { const [a, m, d] = String(iso).slice(0, 10).split('-'); return `${d}/${m}`; };
+  const copiar = async (texto) => {
+    try { await navigator.clipboard.writeText(texto); return true; } catch (_) {}
+    const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} t.remove(); return ok;
+  };
+
+  fetch(`${URL_BANCO}/rest/v1/cupons?select=marca,desconto,descricao,codigo,link,validade&order=ordem.asc,criado_em.asc`, { headers: { apikey: CHAVE_PUBLICA } })
+    .then((r) => (r.ok ? r.json() : []))
+    .then((lista) => {
+      if (!Array.isArray(lista) || !lista.length) return;
+      document.getElementById('cupons-lista').innerHTML = lista.map((c) => {
+        const link = linkSeguro(c.link);
+        return `<li class="cupom">
+          <p class="cupom-marca">${esc(c.marca)}</p>
+          ${c.desconto ? `<p class="cupom-desconto">${esc(c.desconto)}</p>` : ''}
+          ${c.descricao ? `<p class="cupom-texto">${esc(c.descricao)}</p>` : ''}
+          <div class="cupom-pe">
+            ${c.codigo ? `<button type="button" class="cupom-codigo" data-codigo="${esc(c.codigo)}" aria-label="Copiar o cupom ${esc(c.codigo)}"><span class="valor">${esc(c.codigo)}</span><span class="acao">copiar</span></button>` : ''}
+            ${link ? `<a class="cupom-ir" href="${esc(link)}" target="_blank" rel="noopener sponsored"${c.codigo ? ` data-codigo="${esc(c.codigo)}"` : ''}><span class="so-cel">Ir pra loja</span><span class="so-pc">Pegar desconto</span> <span aria-hidden="true">→</span></a>` : ''}
+            ${c.validade ? `<span class="cupom-validade">válido até ${dataBR(c.validade)}</span>` : ''}
+          </div>
+        </li>`;
+      }).join('');
+      const secao = document.getElementById('cupons');
+      secao.hidden = false;
+      if (location.hash === '#cupons') secao.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      secao.addEventListener('click', async (e) => {
+        const botao = e.target.closest('.cupom-codigo');
+        const ir = e.target.closest('.cupom-ir[data-codigo]');
+        if (ir) { copiar(ir.dataset.codigo); return; } /* já leva o cupom copiado para a loja */
+        if (!botao) return;
+        const ok = await copiar(botao.dataset.codigo);
+        const acao = botao.querySelector('.acao');
+        botao.classList.toggle('copiado', ok);
+        acao.textContent = ok ? 'copiado! ✓' : 'segure p/ copiar';
+        setTimeout(() => { botao.classList.remove('copiado'); acao.textContent = 'copiar'; }, 2200);
+      });
+    })
+    .catch(() => {});
+})();
 </script>
 </body>
 </html>
